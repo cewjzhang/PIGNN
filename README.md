@@ -4,7 +4,7 @@ Self-contained PyTorch / PyTorch Geometric implementation of all force-finding a
 
 > **Form-finding of tensegrity structures based on a physics-informed graph neural network**
 
-By default, each neural experiment runs **once with random seed `101`** through the full comparison epoch budget (`10000` epochs for force-finding and `25000` epochs for form-finding), retains all training records, and selects the earliest qualifying state afterward following Algorithm 1. Readers wishing to run other seeds or multi-seed trials (e.g., seeds `101–110`) can pass `--seed <int>` on the command line.
+By default, each neural experiment runs across **10 random seeds (`101–110`)** through the full comparison epoch budget (`10000` epochs for force-finding and `25000` epochs for form-finding), retains all training records, selects the earliest qualifying state afterward following Algorithm 1, and prints per-seed and 10-seed summary statistics directly to standard output. Non-neural numerical baselines run **10 repeated timing trials** on 1 CPU thread by default.
 
 ---
 
@@ -17,7 +17,7 @@ By default, each neural experiment runs **once with random seed `101`** through 
 | `models.py` | All 5 neural architectures (Force/Form PINN, PIGNN, Mean-pooling PIGNN) |
 | `train.py` | Algorithm 1 training loop, full-budget record retention, and post-training reported-state selection |
 | `baselines.py` | Non-neural baselines (Direct Adam, Direct QP, SVD/LP, L-BFGS-B, Dynamic Relaxation) |
-| `run_experiments.py` | Single-run (seed 101) CLI runner for main, supplementary, and baseline suites |
+| `run_experiments.py` | 10-seed (`101–110`) CLI runner for main, supplementary, and baseline suites |
 | `requirements.txt` | Software dependencies (`float64` precision) |
 | `LICENSE` | MIT License |
 
@@ -57,7 +57,7 @@ pip install -r requirements.txt
 
 ## Usage
 
-All commands below execute a **single run with seed `101`** through the full epoch budget by default. Optional flags: `--seed <int>` to run another seed, `--device cpu` to run on CPU, `--early-stop` to stop once the target residual and feasibility are reached, and `--save-json` to export run summaries to `results/`.
+All commands below execute **10 random seeds (`101–110`)** through the full epoch budget by default and print results to the console without writing image or data files. Optional flags: `--seeds <int ...>` to specify a custom list of seeds, `--baseline-repeats <int>` to set baseline repetitions, `--device cpu` to run on CPU, and `--early-stop` to stop once the target residual and feasibility are reached.
 
 ### 1. Run Main Examples (Force-Finding 3×3 & Form-Finding 10-Unit Tower/Arch)
 
