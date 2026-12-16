@@ -1,4 +1,4 @@
-# Physics-Informed Graph Neural Networks (PIGNN) for 3D Tensegrity Force-Finding and Form-Finding
+# Physics-Informed Graph Neural Networks (PIGNN) for Tensegrity Force-Finding and Form-Finding
 
 Self-contained PyTorch / PyTorch Geometric implementation of all force-finding and form-finding examples, ablation studies, size-scaling experiments, stability diagnostics, and non-neural numerical baselines from:
 
